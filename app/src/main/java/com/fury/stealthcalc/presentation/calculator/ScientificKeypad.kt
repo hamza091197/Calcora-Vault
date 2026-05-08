@@ -4,8 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Backspace
-import androidx.compose.material.icons.filled.FlipToBack
+import androidx.compose.material.icons.rounded.Backspace
+import androidx.compose.material.icons.rounded.FlipToBack
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -56,7 +56,7 @@ fun ScientificKeypad(viewModel: CalculatorViewModel, isSecondMode: Boolean, isDe
             CalculatorButton(symbol = "√x", Modifier.weight(1f), sciSurface, sciText) { viewModel.onAction(CalculatorAction.Function("√")) }
             CalculatorButton(symbol = "AC", Modifier.weight(1f), sciSurface, primary) { viewModel.onAction(CalculatorAction.Clear) }
             CalculatorIconButton(Modifier.weight(1f), sciSurface, primary, onClick = { viewModel.onAction(CalculatorAction.Delete) }) {
-                Icon(imageVector = Icons.Default.Backspace, contentDescription = "Delete")
+                Icon(imageVector = Icons.Rounded.Backspace, contentDescription = "Delete")
             }
             CalculatorButton(symbol = "%", Modifier.weight(1f), sciSurface, primary) { viewModel.onAction(CalculatorAction.Operation("%")) }
             CalculatorButton(symbol = "÷", Modifier.weight(1f), sciSurface, primary) { viewModel.onAction(CalculatorAction.Operation("÷")) }
@@ -92,7 +92,7 @@ fun ScientificKeypad(viewModel: CalculatorViewModel, isSecondMode: Boolean, isDe
         // Row 7: [switch], e, 0, ., =
         Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             CalculatorIconButton(Modifier.weight(1f), sciSurface, primary, onClick = { viewModel.onAction(CalculatorAction.ToggleScientificMode) }) {
-                Icon(imageVector = Icons.Default.FlipToBack, contentDescription = "Standard")
+                Icon(imageVector = Icons.Rounded.FlipToBack, contentDescription = "Standard")
             }
             CalculatorButton(symbol = "e", Modifier.weight(1f), sciSurface, sciText) { viewModel.onAction(CalculatorAction.Constant("e")) }
             CalculatorButton(symbol = "0", Modifier.weight(1f), sciSurface, standardText) { viewModel.onAction(CalculatorAction.Number("0")) }

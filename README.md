@@ -18,11 +18,13 @@ Calcora Vault is a premium, beautifully designed Android application that looks 
 
 ### 3. Private Storage
 * **Secret Notes:** Write and save private text notes that only you can see.
-* **Hidden Media Gallery:** Import photos and videos from your phone's public gallery and hide them securely inside the vault.
+* **Hidden Media Gallery:** Import photos and videos securely directly from your native phone gallery (not forced to cloud apps) and hide them inside the vault.
 
 ### 4. Stunning Modern Design
 * **Glassmorphic UI:** Features a sleek, modern, frosted-glass design that feels premium.
 * **Custom Themes:** Choose from beautiful, vibrant gradient themes or a sleek Dark Mode.
+* **Next-Gen Iconography:** Upgraded to the modern, soft "Rounded" Material icon aesthetics for a premium "Material 4" look.
+* **Optimized Layout:** The application is rigorously locked to Portrait Mode to preserve the precise layout and calculator grid symmetry.
 * **Fluid Animations:** Smooth scrolling and screen transitions give the app a highly responsive feel.
 
 ## 🛠️ Built With Modern Android Tech

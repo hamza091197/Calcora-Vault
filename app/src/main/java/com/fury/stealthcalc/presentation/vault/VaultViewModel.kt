@@ -45,13 +45,16 @@ class VaultViewModel @Inject constructor(
         }
     }
 
-    fun deleteMedia(media: VaultMedia) {
+    fun deleteMedia(media: VaultMedia, onDeleted: () -> Unit = {}) {
         viewModelScope.launch(Dispatchers.IO) {
             val file = java.io.File(media.internalPath)
             if (file.exists()) {
                 file.delete()
             }
             vaultMediaDao.deleteMedia(media)
+            withContext(Dispatchers.Main) {
+                onDeleted()
+            }
         }
     }
 

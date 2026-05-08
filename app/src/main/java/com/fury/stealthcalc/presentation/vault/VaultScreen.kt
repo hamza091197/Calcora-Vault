@@ -14,7 +14,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -92,7 +92,7 @@ fun VaultScreen(
                             isSelectionMode = false
                             selectedMediaIds = emptySet()
                         }) {
-                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                            Icon(Icons.Rounded.Close, contentDescription = "Close", tint = Color.White)
                         }
                     },
                     actions = {
@@ -104,17 +104,17 @@ fun VaultScreen(
                                 selectedMediaIds = currentFilteredMedia.mapNotNull { it.id }.toSet()
                             }
                         }) {
-                            Icon(Icons.Default.SelectAll, contentDescription = "Select All", tint = Color.White)
+                            Icon(Icons.Rounded.SelectAll, contentDescription = "Select All", tint = Color.White)
                         }
                         IconButton(onClick = {
                             if (selectedMediaIds.isNotEmpty()) {
-                                val itemsToDelete = vaultMedia.filter { selectedMediaIds.contains(it.id) }
+                                val itemsToDelete = vaultMedia.filter { it.id != null && selectedMediaIds.contains(it.id) }
                                 viewModel.deleteMediaList(itemsToDelete)
                                 isSelectionMode = false
                                 selectedMediaIds = emptySet()
                             }
                         }) {
-                            Icon(Icons.Default.Delete, contentDescription = "Delete", tint = Color.Red)
+                            Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = Color.Red)
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Black)
@@ -130,13 +130,13 @@ fun VaultScreen(
                                 onNavigateBack()
                             }
                         }) {
-                            Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.White)
+                            Icon(Icons.Rounded.ArrowBack, contentDescription = "Back", tint = Color.White)
                         }
                     },
                     actions = {
                         Box {
                             IconButton(onClick = { showMenu = true }) {
-                                Icon(Icons.Default.MoreVert, contentDescription = "Menu", tint = Color.White)
+                                Icon(Icons.Rounded.MoreVert, contentDescription = "Menu", tint = Color.White)
                             }
                             DropdownMenu(
                                 expanded = showMenu,
@@ -172,33 +172,31 @@ fun VaultScreen(
                 if (currentFolder != null) {
                     FloatingActionButton(
                         onClick = {
-                            val intent = android.content.Intent(android.content.Intent.ACTION_GET_CONTENT).apply {
+                            val intent = android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI).apply {
                                 type = if (currentFolder == "Pictures") "image/*" else "video/*"
                                 putExtra(android.content.Intent.EXTRA_ALLOW_MULTIPLE, true)
-                                addCategory(android.content.Intent.CATEGORY_OPENABLE)
                             }
                             launcher.launch(intent)
                         },
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = Color.White
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = "Add Media")
+                        Icon(Icons.Rounded.Add, contentDescription = "Add Media")
                     }
                 } else {
                     FloatingActionButton(
                         onClick = {
-                            val intent = android.content.Intent(android.content.Intent.ACTION_GET_CONTENT).apply {
+                            val intent = android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI).apply {
                                 type = "*/*"
                                 putExtra(android.content.Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "video/*"))
                                 putExtra(android.content.Intent.EXTRA_ALLOW_MULTIPLE, true)
-                                addCategory(android.content.Intent.CATEGORY_OPENABLE)
                             }
                             launcher.launch(intent)
                         },
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = Color.White
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = "Add Media")
+                        Icon(Icons.Rounded.Add, contentDescription = "Add Media")
                     }
                 }
             }
@@ -217,7 +215,7 @@ fun VaultScreen(
                         colors = CardDefaults.cardColors(containerColor = SurfaceDark)
                     ) {
                         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
+                            Icon(Icons.Rounded.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
                             Spacer(modifier = Modifier.width(16.dp))
                             Column {
                                 Text("Pictures", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
@@ -231,7 +229,7 @@ fun VaultScreen(
                         colors = CardDefaults.cardColors(containerColor = SurfaceDark)
                     ) {
                         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
+                            Icon(Icons.Rounded.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
                             Spacer(modifier = Modifier.width(16.dp))
                             Column {
                                 Text("Videos", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
@@ -313,7 +311,7 @@ fun VaultScreen(
 
                                 if (media.isVideo) {
                                     Icon(
-                                        imageVector = Icons.Default.PlayCircleOutline,
+                                        imageVector = Icons.Rounded.PlayCircleOutline,
                                         contentDescription = "Video",
                                         tint = Color.White,
                                         modifier = Modifier
@@ -325,7 +323,7 @@ fun VaultScreen(
 
                                 if (isSelected) {
                                     Icon(
-                                        imageVector = Icons.Default.CheckCircle,
+                                        imageVector = Icons.Rounded.CheckCircle,
                                         contentDescription = "Selected",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier

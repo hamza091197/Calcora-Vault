@@ -14,32 +14,32 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccessibilityNew
-import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Backspace
-import androidx.compose.material.icons.filled.CropSquare
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.LocalOffer
-import androidx.compose.material.icons.filled.LooksOne
-import androidx.compose.material.icons.filled.MonitorWeight
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.OpenInFull
-import androidx.compose.material.icons.filled.Paid
-import androidx.compose.material.icons.filled.Savings
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Straighten
-import androidx.compose.material.icons.filled.FlipToBack
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.ViewInAr
-import androidx.compose.material.icons.filled.Backspace
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.OpenInFull
-import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.rounded.AccessibilityNew
+import androidx.compose.material.icons.rounded.AccessTime
+import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Backspace
+import androidx.compose.material.icons.rounded.CropSquare
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.LocalOffer
+import androidx.compose.material.icons.rounded.LooksOne
+import androidx.compose.material.icons.rounded.MonitorWeight
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.OpenInFull
+import androidx.compose.material.icons.rounded.Paid
+import androidx.compose.material.icons.rounded.Savings
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.Straighten
+import androidx.compose.material.icons.rounded.FlipToBack
+import androidx.compose.material.icons.rounded.Thermostat
+import androidx.compose.material.icons.rounded.ViewInAr
+import androidx.compose.material.icons.rounded.Backspace
+import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.OpenInFull
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material3.Divider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -192,7 +192,7 @@ fun CalculatorScreen(
                             Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 CalculatorButton(symbol = "C", Modifier.weight(1f), androidx.compose.material3.MaterialTheme.colorScheme.surface, androidx.compose.material3.MaterialTheme.colorScheme.primary) { viewModel.onAction(CalculatorAction.Clear) }
                                 CalculatorIconButton(Modifier.weight(1f), androidx.compose.material3.MaterialTheme.colorScheme.surface, androidx.compose.material3.MaterialTheme.colorScheme.primary, onClick = { viewModel.onAction(CalculatorAction.Delete) }) {
-                                    Icon(imageVector = Icons.Default.Backspace, contentDescription = "Delete")
+                                    Icon(imageVector = Icons.Rounded.Backspace, contentDescription = "Delete")
                                 }
                                 CalculatorButton(symbol = "%", Modifier.weight(1f), androidx.compose.material3.MaterialTheme.colorScheme.surface, androidx.compose.material3.MaterialTheme.colorScheme.primary) { viewModel.onAction(CalculatorAction.Operation("%")) }
                                 CalculatorButton(symbol = "÷", Modifier.weight(1f), androidx.compose.material3.MaterialTheme.colorScheme.surface, androidx.compose.material3.MaterialTheme.colorScheme.primary) { viewModel.onAction(CalculatorAction.Operation("/")) }
@@ -217,7 +217,7 @@ fun CalculatorScreen(
                             }
                             Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 CalculatorIconButton(Modifier.weight(1f), androidx.compose.material3.MaterialTheme.colorScheme.surface, androidx.compose.material3.MaterialTheme.colorScheme.primary, onClick = { /* Do nothing */ }) {
-                                    Icon(imageVector = Icons.Default.FlipToBack, contentDescription = "Convert")
+                                    Icon(imageVector = Icons.Rounded.FlipToBack, contentDescription = "Convert")
                                 }
                                 CalculatorButton(symbol = "0", Modifier.weight(1f), androidx.compose.material3.MaterialTheme.colorScheme.surface, androidx.compose.material3.MaterialTheme.colorScheme.onSurface) { viewModel.onAction(CalculatorAction.Number("0")) }
                                 CalculatorButton(symbol = ".", Modifier.weight(1f), androidx.compose.material3.MaterialTheme.colorScheme.surface, androidx.compose.material3.MaterialTheme.colorScheme.onSurface) { viewModel.onAction(CalculatorAction.Decimal) }
