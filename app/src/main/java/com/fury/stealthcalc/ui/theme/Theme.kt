@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import androidx.compose.runtime.compositionLocalOf
 
 private val DarkColorScheme = darkColorScheme(
     primary = PrimaryOrange,
@@ -38,9 +39,16 @@ private val LightColorScheme = lightColorScheme(
     onSurface = TextBlack
 )
 
+
+val LocalGradientTheme = compositionLocalOf<List<Color>?> { null }
+val LocalIsDarkMode = compositionLocalOf<Boolean> { true }
+
 @Composable
 fun StealthCalcTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    primaryColor: Color = PrimaryOrange,
+    isGradient: Boolean = false,
+    gradientColors: List<Color> = emptyList(),
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -49,8 +57,8 @@ fun StealthCalcTheme(
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+        darkTheme -> DarkColorScheme.copy(primary = if (isGradient && gradientColors.isNotEmpty()) gradientColors[0] else primaryColor)
+        else -> LightColorScheme.copy(primary = if (isGradient && gradientColors.isNotEmpty()) gradientColors[0] else primaryColor)
     }
 
     val view = LocalView.current
@@ -68,9 +76,14 @@ fun StealthCalcTheme(
         }
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalGradientTheme provides if (isGradient) gradientColors else null,
+        LocalIsDarkMode provides darkTheme
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

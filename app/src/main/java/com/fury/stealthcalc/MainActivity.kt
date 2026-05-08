@@ -14,14 +14,28 @@ import dagger.hilt.android.AndroidEntryPoint
 import com.fury.stealthcalc.presentation.Navigation
 import androidx.activity.enableEdgeToEdge
 
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.Color
+import com.fury.stealthcalc.presentation.settings.ThemeViewModel
+
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            StealthCalcTheme { // theme wrapper
-                Navigation()
+            val themeViewModel: ThemeViewModel = hiltViewModel()
+            val themeState by themeViewModel.themeState.collectAsState()
+
+            StealthCalcTheme(
+                darkTheme = themeState.isDarkMode,
+                primaryColor = Color(themeState.primaryColor),
+                isGradient = themeState.isGradient,
+                gradientColors = themeState.gradientColors.map { Color(it) }
+            ) {
+                Navigation(themeViewModel)
             }
         }
     }
